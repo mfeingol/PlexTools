@@ -4,7 +4,7 @@ using System.Text.Json;
 using CommandLine;
 using PlexNet;
 
-namespace PlaylistToHearts
+namespace PlaylistToRatings
 {
     class Program
     {

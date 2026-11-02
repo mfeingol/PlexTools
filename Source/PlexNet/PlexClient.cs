@@ -14,13 +14,11 @@ namespace PlexNet
 
     public class PlexClient
     {
-        HttpClient client;
-
-
+        readonly HttpClient client;
 
         public PlexClient(string address, string token)
         {
-            if (!address.EndsWith("/"))
+            if (!address.EndsWith('/'))
                 address += "/";
 
             this.client = new HttpClient { BaseAddress = new Uri(address) };

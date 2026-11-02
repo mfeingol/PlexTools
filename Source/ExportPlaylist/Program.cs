@@ -6,7 +6,7 @@ using System.Text.Json.Nodes;
 using CommandLine;
 using PlexNet;
 
-namespace ExportHearts
+namespace ExportPlaylist
 {
     class Program
     {
@@ -52,7 +52,7 @@ namespace ExportHearts
 
             Console.WriteLine($"Reading playlist {title}...");
 
-            List<JsonElement> tracks = new();
+            List<JsonElement> tracks = [];
             JsonElement pagedPlaylistMediaContainer;
 
             while (true)
@@ -76,7 +76,7 @@ namespace ExportHearts
             }
             Console.WriteLine();
 
-            JsonObject aggregateContainer = new();
+            JsonObject aggregateContainer = [];
 
             // Copy media container properties from last page
             foreach (JsonProperty property in pagedPlaylistMediaContainer.EnumerateObject())
@@ -90,7 +90,7 @@ namespace ExportHearts
             // Set media container properties for aggregate playlist
             aggregateContainer.Add("duration", playlist.GetProperty("duration").GetInt32());
             aggregateContainer.Add("totalSize", tracks.Count);
-            aggregateContainer.Add("Metadata", new JsonArray(tracks.Select(t => ToJsonNode(t)).ToArray()));
+            aggregateContainer.Add("Metadata", new JsonArray([.. tracks.Select(t => ToJsonNode(t))]));
 
             // Serialize aggregate document
             using FileStream file = File.OpenWrite(options.FilePath);
@@ -103,18 +103,6 @@ namespace ExportHearts
             Console.WriteLine($"Wrote playlist {title} to {options.FilePath}");
         }
 
-        static JsonNode? ToJsonNode(JsonElement element)
-        {
-            // This is awful but there does not appear to be a better way to copy properties over... until .NET 7
-            using MemoryStream mem = new();
-            using Utf8JsonWriter writer = new(mem);
-
-            element.WriteTo(writer);
-            writer.Flush();
-
-            mem.Position = 0;
-
-            return JsonNode.Parse(mem);
-        }
+        static JsonNode? ToJsonNode(JsonElement element) => element.Deserialize<JsonNode>();
     }
 }

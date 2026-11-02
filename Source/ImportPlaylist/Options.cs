@@ -2,7 +2,7 @@
 
 using CommandLine;
 
-namespace ExportHearts
+namespace ExportPlaylist
 {
     class Options
     {
@@ -15,7 +15,7 @@ namespace ExportHearts
         [Option('f', "file", Required = true, HelpText = "Path to file to import")]
         public string FilePath { get; set; } = String.Empty;
 
-        [Option('l', "playlist", Required = false, HelpText = "Target Plex playlist id. Defaults to 5-star ratings playlist")]
+        [Option('l', "playlist", Required = false, HelpText = "Target Plex playlist id. Defaults to ❤️ Tracks playlist")]
         public uint? PlaylistId { get; set; }
     }
 }

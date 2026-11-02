@@ -2,7 +2,7 @@
 
 using CommandLine;
 
-namespace PlaylistToHearts
+namespace PlaylistToRatings
 {
     class Options
     {

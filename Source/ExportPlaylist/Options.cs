@@ -2,7 +2,7 @@
 
 using CommandLine;
 
-namespace ExportHearts
+namespace ExportPlaylist
 {
     class Options
     {

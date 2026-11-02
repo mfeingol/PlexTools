@@ -4,7 +4,7 @@ using System.Text.Json;
 using CommandLine;
 using PlexNet;
 
-namespace ExportHearts
+namespace ExportPlaylist
 {
     class Program
     {
@@ -180,7 +180,7 @@ namespace ExportHearts
                 {
                     if (libraryLookup.TryGetValue(targetTrack.Item2.ToString(), out JsonElement library))
                     {
-                        string?[] paths = library.GetProperty("Location").EnumerateArray().Select(e => e.GetProperty("path").GetString()).ToArray();
+                        string?[] paths = [.. library.GetProperty("Location").EnumerateArray().Select(e => e.GetProperty("path").GetString())];
                         string? targetFilePath = targetTrack.Item1.GetProperty("Media").EnumerateArray().FirstOrDefault().GetProperty("Part").EnumerateArray().Select(e => e.GetProperty("file").GetString()).FirstOrDefault();
 
                         if (!String.IsNullOrEmpty(targetFilePath))
@@ -188,7 +188,7 @@ namespace ExportHearts
                             string? rootPath = paths.FirstOrDefault(p => !String.IsNullOrEmpty(p) && targetFilePath.StartsWith(p));
                             if (!String.IsNullOrEmpty(rootPath))
                             {
-                                string relevantPath = targetFilePath.Substring(rootPath.Length);
+                                string relevantPath = targetFilePath[rootPath.Length..];
                                 if (!String.IsNullOrEmpty(relevantPath) && filePath.EndsWith(relevantPath))
                                 {
                                     string ratingKey = targetTrack.Item1.GetProperty("ratingKey").GetString() ?? String.Empty;
