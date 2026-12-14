@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ExportPlaylist/ExportPlaylist.csproj" />
+  <Project Path="ImportPlaylist/ImportPlaylist.csproj" />
+  <Project Path="PlaylistToRatings/PlaylistToRatings.csproj" />
+  <Project Path="PlexNet/PlexNet.csproj" />
+  <Project Path="WmpToPlex/WMPToPlex.csproj" Id="8582ce66-c7d9-4c52-8f33-41b55e444f45" />
+</Solution>
